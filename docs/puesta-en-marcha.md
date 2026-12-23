@@ -28,7 +28,7 @@ Google puede pedir además que se demuestre en Search Console que el dominio es 
 ## 3. Crear la plantilla
 
 1. Crea una hoja de cálculo vacía llamada «Agenda de centro (plantilla)».
-2. En **Extensiones › Apps Script**, crea los archivos de `plantilla/` con su contenido. Para `appsscript.json`, activa antes en Configuración del proyecto la opción de mostrar el archivo de manifiesto.
+2. Con `npm run --silent plantilla` se obtiene el programa entero en un solo texto (junta los cuatro `.gs`; con uno solo no funciona). En **Extensiones › Apps Script**, pégalo en `Código.gs`. Copia también `plantilla/appsscript.json`; para verlo, activa antes en Configuración del proyecto la opción de mostrar el archivo de manifiesto.
 3. No la implementes ni la autorices: eso lo hace cada centro en su copia.
 4. Compártela como **Cualquier persona con el enlace: Lector**.
 5. Pon en `PLANTILLA`, dentro de `app/config.js`, la dirección de la hoja cambiando el final `/edit…` por `/copy`.

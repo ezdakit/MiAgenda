@@ -235,7 +235,9 @@ Object.assign(A, {
       else await vaAGoogle(id, { crear: { nombre: w.n.trim(), color: w.c, disciplina: w.at ? w.d : '' } });
     } catch (e) {
       w.err =
-        'El programa no contesta. Revisa que el acceso sea «Cualquier usuario», que le hayas dado permiso y que haya conexión.';
+        e.codigo === 'red'
+          ? 'El programa no contesta. Revisa que el acceso sea «Cualquier usuario», que le hayas dado permiso y que haya conexión.'
+          : 'El programa contesta, pero está incompleto o es de otra versión. Haz otra copia de la plantilla y repite este paso.';
     }
     U.espera = false;
     mod(() => {});

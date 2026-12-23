@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test pruebas/*.test.js",
-    "local": "node pruebas/servidor.js"
+    "local": "node pruebas/servidor.js",
+    "plantilla": "node plantilla/junta.js"
   }
 }
