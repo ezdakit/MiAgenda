@@ -61,7 +61,7 @@ export function vAjustes() {
    .join(
      '',
    )}<div class="row" style="margin-top:12px">${b('hoja', 'enlace', 'btn o k g', 'Añadir con enlace')}${b('wnuevo', '', 'btn o k g', 'Crear otro centro')}</div></div>
- <div class="stack">${instaladaYa() ? '' : b('hoja', 'instala', 'btn o k', 'Poner la app en la pantalla de inicio')}${b('salir', '', 'btn o k', 'Cerrar sesión en este móvil')}</div></div>`;
+ <div class="stack">${instaladaYa() ? '' : b('hoja', 'instala', 'btn o k', 'Poner la app en la pantalla de inicio')}${b('salir', '', 'btn o k', 'Cerrar sesión en este móvil')}<a class="priv" href="privacidad.html">Privacidad y condiciones</a></div></div>`;
 }
 const instaladaYa = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 export const hInstala = () => ({ t: 'Pantalla de inicio', b: guia() });

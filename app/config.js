@@ -1,7 +1,7 @@
 // Datos públicos de la app. Los pasos para obtenerlos están en docs/puesta-en-marcha.md.
 
 /** Identificador de cliente de Google. El mismo que en plantilla/Config.gs. */
-export const CLIENT_ID = '';
+export const CLIENT_ID = '192331114945-eijminun1eccln4l782hr73bh14qinbo.apps.googleusercontent.com';
 
 /** Enlace "Hacer una copia" de la hoja plantilla: https://docs.google.com/spreadsheets/d/…/copy */
 export const PLANTILLA = '';

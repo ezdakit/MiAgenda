@@ -65,7 +65,7 @@ export function vEntra() {
     )
     .join(
       '',
-    )}</div><div class="bien"><h1 style="font-size:36px">La agenda de tu centro, en tu Drive</h1><p style="margin-bottom:8px">Citas, pacientes e informes para todo el equipo.</p>${b('wnuevo', '', 'btn w', 'Crear mi centro', 'style="background:#fff;color:#12201d"')}${b('hoja', 'enlace', 'btn w', 'Tengo un enlace de mi centro', 'style="background:rgb(0 0 0/.22)"')}</div></div>`;
+    )}</div><div class="bien"><h1 style="font-size:36px">La agenda de tu centro, en tu Drive</h1><p style="margin-bottom:8px">Citas, pacientes e informes para todo el equipo.</p>${b('wnuevo', '', 'btn w', 'Crear mi centro', 'style="background:#fff;color:#12201d"')}${b('hoja', 'enlace', 'btn w', 'Tengo un enlace de mi centro', 'style="background:rgb(0 0 0/.22)"')}<a class="priv" href="privacidad.html">Privacidad y condiciones</a></div></div>`;
 }
 
 function vInvitacion() {

@@ -7,6 +7,7 @@ const ARCHIVOS = [
   'config.js',
   'estilo.css',
   'manifest.webmanifest',
+  'privacidad.html',
   'fuentes/figtree-latin-wght-normal.woff2',
   'fuentes/figtree-latin-ext-wght-normal.woff2',
   'iconos/192.png',
@@ -52,7 +53,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches
       .open(CACHE)
-      .then((c) => c.match(e.request.mode === 'navigate' ? './' : e.request, { ignoreSearch: true }))
+      .then((c) => c.match(e.request, { ignoreSearch: true }))
       .then((r) => r || fetch(e.request)),
   );
 });

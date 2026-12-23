@@ -11,10 +11,19 @@ En GitHub, **Settings › Pages › Source: GitHub Actions**. Desde entonces, ca
 1. En [Google Cloud](https://console.cloud.google.com/) crea un proyecto, por ejemplo «MiAgenda».
 2. En **Google Auth Platform**, configura la app: nombre MiAgenda, correo de asistencia y público **Externo**.
 3. En **Clientes**, crea uno de tipo **Aplicación web** y añade como URI de redireccionamiento autorizado exactamente `https://ezdakit.github.io/MiAgenda/`.
-4. En **Público**, pulsa **Publicar aplicación**. La app solo pide nombre y correo.
+4. Deja la app **En pruebas**. Como solo pide nombre, correo y perfil, [Google no exige apuntar usuarios de prueba](https://support.google.com/cloud/answer/15549945) ni caduca los permisos.
 5. Copia el **ID de cliente** (acaba en `.apps.googleusercontent.com`). Es público. El secreto de cliente no se usa y no hay que darlo a nadie.
 
 Ese identificador va en `app/config.js` y en `plantilla/Config.gs`.
+
+**Publicarla más adelante.** Hará falta para que Google muestre el nombre y el logotipo. En **Desarrollo de la marca** hay que rellenar:
+
+- Página principal: `https://ezdakit.github.io/MiAgenda/`
+- Política de privacidad: `https://ezdakit.github.io/MiAgenda/privacidad.html`
+- Condiciones del servicio: `https://ezdakit.github.io/MiAgenda/privacidad.html#condiciones`
+- Dominio autorizado: `ezdakit.github.io`
+
+Google puede pedir además que se demuestre en Search Console que el dominio es tuyo.
 
 ## 3. Crear la plantilla
 
