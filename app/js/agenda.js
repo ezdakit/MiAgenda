@@ -21,6 +21,8 @@ import {
   quien,
   ui,
   visibles,
+  sinHorario,
+  supC,
 } from './estado.js';
 import { G } from './gestos.js';
 import { pinta } from './main.js';
@@ -293,7 +295,7 @@ function bandeja() {
         `<div role="button" tabindex="0" class="pt ${U.arm?.pac === p.id && !U.arm.id ? 'arm' : ''}" data-pac="${p.id}" data-a="arma" data-v="${p.id}" style="--c:${col(C(p.c))}">${av(p.n, col(C(p.c)), 's')}${h(
           p.n
             .split(' ')
-            .map((x, i) => (i ? x[0] + '.' : x))
+            .map((x, i) => (i && !/^\d+$/.test(x) ? x[0] + '.' : x))
             .join(' '),
         )}${con.has(p.id) ? '' : '<span class="f" title="Sin cita esta semana"></span>'}</div>`,
     )
@@ -329,6 +331,13 @@ export function vAgenda() {
  ${v === 'dia' ? tira() : ''}</div>
  ${U.arm ? `<div class="armb"><span class="g">${U.arm.id ? 'Duplicar a' : 'Cita para'} <b>${h(pac(U.arm.pac).n)}</b>: toca una hora libre</span>${b('desarma', '', '', 'Cancelar')}</div>` : ''}
  ${!S.vis && v !== 'mes' ? `<div class="note ok row" style="border-radius:0;font-size:13px"><span class="g"><b>Mantén pulsada</b> una cita y muévela, también a otro día de arriba. <b>Estira</b> su borde inferior para alargarla. En un hueco, mantén pulsado y baja para crearla.</span>${b('visto', '', 'btn o k', 'Vale')}</div>` : ''}
+ ${supC()
+   .filter(sinHorario)
+   .map(
+     (c) =>
+       `<div class="note row" style="border-radius:0;font-size:13px"><span class="g"><b>${h(c.n)} no tiene horario.</b> Ponlo para poder crear citas.</span>${b('horario', c.id, 'btn k', 'Poner horario')}</div>`,
+   )
+   .join('')}
  ${v === 'mes' ? mes() : v === 'semana' && w === '*' ? matriz() : rejilla()}${v === 'mes' || (v === 'semana' && w === '*') ? '' : bandeja()}`;
 }
 

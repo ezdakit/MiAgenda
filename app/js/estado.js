@@ -124,6 +124,8 @@ export const est = (c) =>
   c.st !== 'ok' ? c.st : c.f < hoy() || (c.f === hoy() && c.ini + c.dur <= ahora()) ? 'hec' : 'pre';
 export const EST = { hec: 'Realizada', pre: 'Prevista', no: 'No vino', can: 'Cancelada' };
 export const abierto = (c, f) => (c.cierres.includes(f) ? [] : c.dias[wd(f)] || []);
+/** Sin ningún tramo abierto: el alta se quedó a medias. */
+export const sinHorario = (c) => !Object.values(c.dias).some((l) => l.length);
 export const cabe = (c, f, i, d) => abierto(c, f).some((r) => i >= r[0] && i + d <= r[1]);
 
 export const equipo = () => {

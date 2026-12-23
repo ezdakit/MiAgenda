@@ -139,6 +139,13 @@ function vWiz() {
   return `<div class="top" style="padding:14px 16px 8px"><div class="row">${s < 3 ? b('watras', '', 'ib', ic('l'), 'aria-label="Atrás"') : ''}<div class="g"><div class="prog">${PAS.map((_, i) => `<i class="${i <= s ? 'y' : ''}"></i>`).join('')}</div><p class="sm mut" style="margin-top:6px">Paso ${s + 1} de ${PAS.length}: ${PAS[s].toLowerCase()}</p></div></div></div><div class="scroll" data-sc="w${s}" style="display:grid;gap:18px;align-content:start">${x}</div><div class="pie">${f}</div>`;
 }
 
+const semana = () => ({
+  dias: [1, 2, 3, 4, 5],
+  h: [
+    { on: true, a: 540, z: 840 },
+    { on: true, a: 960, z: 1200 },
+  ],
+});
 const mod = (f) => {
   f();
   guarda();
@@ -193,13 +200,14 @@ Object.assign(A, {
           at: true,
           d: DISC[0],
           l: '',
-          dias: [1, 2, 3, 4, 5],
-          h: [
-            { on: true, a: 540, z: 840 },
-            { on: true, a: 960, z: 1200 },
-          ],
+          ...semana(),
         }),
     );
+  },
+  // Retoma un alta que se quedó sin horario.
+  horario(cid) {
+    U.sheet = null;
+    mod(() => (S.wiz = { s: 3, cid, ...semana() }));
   },
   wcol(v) {
     mod(() => (S.wiz.c = v));

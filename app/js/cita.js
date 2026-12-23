@@ -21,6 +21,7 @@ import {
   misPac,
   pac,
   quien,
+  sinHorario,
   supC,
   ui,
   usual,
@@ -93,6 +94,8 @@ function fechasRep(F) {
   const o = [F.f],
     sal = [];
   if (F.rep === 'no') return { o, sal };
+  // Con el primer día cerrado no se crea nada: no tiene sentido contar los demás.
+  if (F.c && !abierto(C(F.c), F.f).length) return { o: [], sal };
   for (let i = 1; i < 80; i++) {
     const f = F.rep === 'mes' ? addM(F.f, i) : addD(F.f, i * (F.rep === 'sem' ? 7 : 14));
     if (f > F.has) break;
@@ -103,7 +106,12 @@ function fechasRep(F) {
 const profes = (F) => (F.c ? C(F.c).pros.filter((p) => p.st !== 'baja') : equipo());
 function avisosCita(F) {
   const o = [];
-  if (F.c && !cabe(C(F.c), F.f, F.ini, F.dur))
+  if (F.c && sinHorario(C(F.c)))
+    o.push([
+      'bad',
+      `${C(F.c).n} todavía no tiene horario. ${C(F.c).sup ? 'Ponlo en Ajustes, dentro de tu centro' : 'Tiene que ponerlo su supervisor'}, para poder crear citas.`,
+    ]);
+  else if (F.c && !cabe(C(F.c), F.f, F.ini, F.dur))
     o.push([
       'bad',
       `${C(F.c).n} está cerrado a esa hora (${
@@ -169,7 +177,7 @@ export function hCita() {
            ['mes', 'Mensual'],
          ],
          F.rep,
-       )}${F.rep !== 'no' && F.c ? `<label class="fld">Hasta<input class="in" type="date" id="fhas" data-c="fhas" value="${F.has}" min="${F.f}"></label><p class="sm mut">${pl(R.o.length, 'cita')}${R.sal.length ? `. Se saltan ${R.sal.map(corto).join(', ')} por estar cerrado.` : '.'}</p>` : ''}</div>`
+       )}${F.rep !== 'no' && F.c ? `<label class="fld">Hasta<input class="in" type="date" id="fhas" data-c="fhas" value="${F.has}" min="${F.f}"></label><p class="sm mut">${!R.o.length ? 'Elige antes un día en que abra el centro.' : pl(R.o.length, 'cita')}${R.sal.length ? `. Se saltan ${R.sal.map(corto).join(', ')} por estar cerrado.` : R.o.length ? '.' : ''}</p>` : ''}</div>`
  }
  <label class="fld">Nota administrativa<input class="in" id="fnota" data-i="fnota" value="${h(F.nota)}" placeholder="Por ejemplo: trae el volante"></label>`,
     f: F.id
