@@ -1,0 +1,9 @@
+{
+  "name": "miagenda",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test pruebas/*.test.js",
+    "local": "node pruebas/servidor.js"
+  }
+}
