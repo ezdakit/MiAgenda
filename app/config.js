@@ -4,7 +4,7 @@
 export const CLIENT_ID = '192331114945-eijminun1eccln4l782hr73bh14qinbo.apps.googleusercontent.com';
 
 /** Enlace "Hacer una copia" de la hoja plantilla: https://docs.google.com/spreadsheets/d/…/copy */
-export const PLANTILLA = '';
+export const PLANTILLA = 'https://docs.google.com/spreadsheets/d/1a5ldnIX841cgqVix7Yw3rdqBjsmbzI0gdkbT95NU_2A/copy';
 
 /** Versión de plantilla/Config.gs que espera esta app. */
 export const VERSION_PLANTILLA = 1;
