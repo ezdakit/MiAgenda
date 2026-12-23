@@ -46,11 +46,14 @@ function firmaValida_(datos, firma, clave) {
   let e = BigInt('0x' + hex_(deB64url_(clave.e)));
   let base = BigInt('0x' + hex_(firma));
   if (base >= n) return false;
-  let m = 1n;
-  while (e > 0n) {
-    if (e & 1n) m = (m * base) % n;
+  // Con BigInt() y no con el sufijo «n»: el editor de Apps Script puede no aceptarlo.
+  const cero = BigInt(0);
+  const uno = BigInt(1);
+  let m = uno;
+  while (e > cero) {
+    if (e & uno) m = (m * base) % n;
     base = (base * base) % n;
-    e >>= 1n;
+    e >>= uno;
   }
   const largo = deB64url_(clave.n).length * 2;
   const resumen = '3031300d060960864801650304020105000420' + hex_(sha256_(datos));

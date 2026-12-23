@@ -133,7 +133,7 @@ export function hCentro() {
     t: s ? 'Centro' : 'Mi centro',
     b: `${s ? `<label class="fld">Nombre<input class="in" id="cn" data-i="cn" maxlength="60" value="${h(E.nombre)}"></label>` : `<div class="row"><span class="av" style="--c:${color}">${h(ini(c.n.replace(/^centro /i, '')))}</span><div class="g"><h2>${h(c.n)}</h2><span class="mut sm">Supervisión: ${h(c.ownN)}</span></div></div>`}
  ${c.ses ? '' : `<div class="note stack">Tu sesión en este centro ha caducado. Tus cambios siguen guardados en el móvil.${b('google', c.id, 'btn k', 'Volver a entrar')}</div>`}
- ${plantillaVieja(c) ? '<div class="note">Hay una versión nueva del programa del centro. Abre tu hoja, entra en Extensiones › Apps Script, cambia el código por el nuevo y en Implementar › Gestionar implementaciones edita la que tienes y elige «Nueva versión». La dirección no cambia.</div>' : ''}
+ ${plantillaVieja(c) ? '<div class="note">Hay una versión nueva del programa del centro. Se actualiza en tu hoja en unos minutos y no toca los datos. <a href="programa.html" target="_blank" rel="noopener">Ver los pasos</a></div>' : ''}
  <div class="row">${colores('ccol', color)}</div>
  ${
    s

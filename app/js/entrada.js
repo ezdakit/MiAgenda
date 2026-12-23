@@ -231,8 +231,11 @@ Object.assign(A, {
     pinta();
     try {
       const r = await pide(id, { op: 'info' });
-      if (r.configurado) w.err = 'Ese centro ya está creado. Vuelve al inicio y elige «Tengo un enlace de mi centro».';
-      else await vaAGoogle(id, { crear: { nombre: w.n.trim(), color: w.c, disciplina: w.at ? w.d : '' } });
+      if (r.configurado) {
+        // Ya se creó antes: no se repite el alta, se entra en él.
+        S.wiz = null;
+        if (!centros[id]?.ses) await vaAGoogle(id);
+      } else await vaAGoogle(id, { crear: { nombre: w.n.trim(), color: w.c, disciplina: w.at ? w.d : '' } });
     } catch (e) {
       w.err =
         e.codigo === 'red'

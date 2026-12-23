@@ -33,6 +33,10 @@ jobs:
       - uses: actions/checkout@v7
       - name: Marcar la versión para que los móviles se actualicen
         run: sed -i "s/const VERSION = 'desarrollo'/const VERSION = '$GITHUB_SHA'/" app/sw.js
+      - name: Añadir el programa del centro para la página programa.html
+        run: |
+          node plantilla/junta.js > app/programa.txt
+          cp plantilla/appsscript.json app/appsscript.json
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
