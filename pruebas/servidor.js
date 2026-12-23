@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { programa } from '../plantilla/junta.js';
 import { CLIENTE, nuevoCentro, token } from './gas.js';
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'app');
@@ -50,6 +51,14 @@ export function arranca(puerto = 0) {
         return `<p><a href="${p.get('redirect_uri')}#${f}">${correo}</a></p>`;
       });
       manda(200, 'text/html', '<h1>Google simulado</h1>' + botones.join(''));
+      return;
+    }
+    if (url.pathname === '/programa.txt') {
+      manda(200, 'text/plain', programa());
+      return;
+    }
+    if (url.pathname === '/appsscript.json') {
+      manda(200, 'application/json', fs.readFileSync(path.join(APP, '../plantilla/appsscript.json'), 'utf8'));
       return;
     }
     if (url.pathname === '/config.js') {
