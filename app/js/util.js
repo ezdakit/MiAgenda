@@ -50,7 +50,7 @@ export const ini = (n) =>
     .split(' ')
     .filter(Boolean)
     .slice(0, 2)
-    .map((w) => w[0])
+    .map((w) => (/^\d+$/.test(w) ? String(+w).slice(0, 2) : w[0]))
     .join('')
     .toUpperCase();
 export const nom = (n) => n.split(' ')[0];
